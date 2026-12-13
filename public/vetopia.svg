@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#713032"/><stop offset="1" stop-color="#ec8050"/></linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.5" fill="white" opacity=".2"/></pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#dots)"/>
+  <path d="M278 88h-18q-25 0-25 25v50a105 105 0 0 0 210 0v-50q0-25-25-25h-18" fill="none" stroke="#ffebd6" stroke-width="14"/>
+  <path d="M235 160a105 105 0 0 0 210 0M340 268v12c0 129 211 123 211-3v-53" fill="none" stroke="#51223a" stroke-width="20" stroke-linecap="round"/>
+  <g fill="#51223a"><rect x="263" y="70" width="28" height="37" rx="12"/><rect x="389" y="70" width="28" height="37" rx="12"/><circle cx="551" cy="183" r="61"/></g>
+  <circle cx="551" cy="183" r="48" fill="#fff3e8"/>
+  <path stroke="#e65c42" stroke-width="16" stroke-linecap="round" d="M551 160v46m-23-23h46"/>
+  <g fill="#ffe5ae">
+    <ellipse cx="318" cy="124" rx="15" ry="21" transform="rotate(-12 318 124)"/>
+    <ellipse cx="362" cy="124" rx="15" ry="21" transform="rotate(12 362 124)"/>
+    <ellipse cx="284" cy="154" rx="14" ry="19" transform="rotate(-28 284 154)"/>
+    <ellipse cx="396" cy="154" rx="14" ry="19" transform="rotate(28 396 154)"/>
+    <path d="M340 154c-24 0-56 39-44 56 11 17 28 3 44 3s33 14 44-3c12-17-20-56-44-56Z"/>
+  </g>
+</svg>

@@ -15,8 +15,7 @@ const projects = [
     title: "uniMate",
     description:
       "Students can check their timetable, track assignments, and see attendance and grades in one place.",
-    image:
-      "https://images.unsplash.com/photo-1746311372686-e164b0bcb333?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    image: "/unimate.svg",
     tags: ["React Native", "React", "Node.js", "Express"],
     github: "https://github.com/SaifIsCoder/unimate-mobile-frontend",
     live: "https://github.com/SaifIsCoder/unimate-mobile-frontend#readme",
@@ -26,8 +25,7 @@ const projects = [
     title: "Vetopia",
     description:
       "Pet owners can find a vet, book an appointment, and share their pet’s health records during a remote consultation.",
-    image:
-      "https://images.unsplash.com/photo-1746311372686-e164b0bcb333?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    image: "/vetopia.svg",
     tags: ["React Native", "Expo", "TypeScript", "Supabase"],
     github: "https://github.com/SaifIsCoder/vetopia",
     live: "https://github.com/SaifIsCoder/vetopia#readme",
@@ -37,8 +35,7 @@ const projects = [
     title: "NeoNutriCare",
     description:
       "Families can answer a questionnaire about newborn nutrition and explore maternal health guidance.",
-    image:
-      "https://images.unsplash.com/photo-1746311372686-e164b0bcb333?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    image: "/neonutricare.svg",
     tags: ["Python", "FastAPI", "Random Forest", "RAG"],
     github: "https://github.com/SaifIsCoder/neonutricare-mobileapp",
     live: "https://github.com/SaifIsCoder/neonutricare-mobileapp#readme",

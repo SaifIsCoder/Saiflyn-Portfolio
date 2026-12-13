@@ -28,13 +28,8 @@ export const projectsData: ProjectItem[] = [
     ],
     challenges:
       "Students, teachers, and administrators need different levels of access to the same records. I implemented role-based permissions in the backend and synchronized updates across the web dashboard and mobile app.",
-    image:
-      "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=800",
-    images: [
-      "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=800",
-      "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800",
-      "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800",
-    ],
+    image: "/unimate.svg",
+    images: ["/unimate.svg"],
     tech: ["React Native", "React", "Node.js", "PostgreSQL", "Firebase", "Gemini API"],
     github: "https://github.com/SaifIsCoder/unimate-mobile-frontend",
     slug: "unimate",
@@ -53,13 +48,8 @@ export const projectsData: ProjectItem[] = [
     ],
     challenges:
       "Pet health records need access controls even when someone requests data directly from the database. I used Supabase Row Level Security to enforce permissions for individual records.",
-    image:
-      "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800",
-    images: [
-      "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800",
-      "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800",
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800",
-    ],
+    image: "/vetopia.svg",
+    images: ["/vetopia.svg"],
     tech: ["React Native", "Expo", "TypeScript", "Supabase", "LiveKit", "WebRTC"],
     github: "https://github.com/SaifIsCoder/vetopia",
     slug: "vetopia",
@@ -78,13 +68,8 @@ export const projectsData: ProjectItem[] = [
     ],
     challenges:
       "A question can use different wording from the reference material. I used vector embeddings to find passages with a similar meaning and supplied those passages to Gemini alongside the question.",
-    image:
-      "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800",
-    images: [
-      "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800",
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800",
-      "https://images.unsplash.com/photo-1500673922987-e212871fec22?auto=format&fit=crop&w=800",
-    ],
+    image: "/neonutricare.svg",
+    images: ["/neonutricare.svg"],
     tech: ["Python", "FastAPI", "Random Forest", "Gemini API", "Supabase"],
     github: "https://github.com/SaifIsCoder/neonutricare-mobileapp",
     slug: "neonutricare",
