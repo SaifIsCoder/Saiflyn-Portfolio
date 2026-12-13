@@ -6,8 +6,8 @@ import WorkExperience from "@/components/home/work-experience";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "DevsPro | Portfolio",
-  description: "Created by devsloka.in ",
+  title: "Saif Ur Rehman | Web & Mobile Developer",
+  description: "Explore Saif Ur Rehman’s web and mobile projects, from academic scheduling to veterinary care.",
 };
 
 export default function Home() {

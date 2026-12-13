@@ -16,33 +16,33 @@ import { Badge } from "@/components/ui/badge";
 const experiences = [
   {
     id: 1,
-    title: "Senior Frontend Developer",
-    company: "TechCorp Inc.",
-    location: "San Francisco, CA",
-    period: "2021 - Present",
-    skills: ["React", "TypeScript", "Next.js", "Tailwind CSS"],
+    title: "Full-Stack Developer",
+    company: "Freelance and academic projects",
+    location: "Pakistan",
+    period: "2024 – Present",
+    skills: ["React", "Next.js", "Node.js", "PostgreSQL"],
     description:
-      "Led the development of the company's flagship product, improving performance by 40% and implementing new features that increased user engagement by 25%.",
+      "I build web dashboards and APIs. For uniMate, I set up permissions so teachers can record attendance and students can check their own records.",
   },
   {
     id: 2,
-    title: "Frontend Developer",
-    company: "InnovateTech",
-    location: "New York, NY",
-    period: "2018 - 2021",
-    skills: ["Vue.js", "JavaScript", "SCSS", "GraphQL"],
+    title: "Mobile App Developer",
+    company: "Vetopia",
+    location: "Pakistan",
+    period: "2026 – Present",
+    skills: ["React Native", "Expo", "Supabase", "LiveKit"],
     description:
-      "Developed and maintained multiple client-facing applications, collaborating with designers and backend developers to deliver high-quality products.",
+      "I built pet profiles and protected access to health records. I also worked on appointment booking and video consultations with veterinarians.",
   },
   {
     id: 3,
-    title: "Web Developer",
-    company: "DigitalSolutions",
-    location: "Boston, MA",
-    period: "2015 - 2018",
-    skills: ["HTML", "CSS", "JavaScript", "jQuery", "PHP"],
+    title: "Full-Stack and AI Developer",
+    company: "NeoNutriCare",
+    location: "Pakistan",
+    period: "2026",
+    skills: ["Python", "FastAPI", "Random Forest", "Gemini API"],
     description:
-      "Created responsive websites for clients across various industries, ensuring cross-browser compatibility and optimal performance.",
+      "I built a service that estimates newborn nutrition risk from questionnaire responses and connected the app to maternal health reference material.",
   },
 ];
 
@@ -68,8 +68,7 @@ export default function WorkExperience() {
               Work Experience
             </h2>
             <p className="max-w-[700px] mx-auto text-muted-foreground">
-              A timeline of my professional journey and the skills I&apos;ve
-              developed along the way.
+              My work across web development, mobile apps, and machine learning.
             </p>
           </div>
 

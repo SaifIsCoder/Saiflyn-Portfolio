@@ -30,8 +30,8 @@ export default function ContactSection() {
 
     // Simulate form submission
     setTimeout(() => {
-      toast("Message sent!", {
-        description: "Thank you for your message. We'll get back to you soon.",
+      toast("Preview complete", {
+        description: "No message was sent. Please email saifurrehman7224@gmail.com.",
       });
 
       setFormData({
@@ -54,8 +54,8 @@ export default function ContactSection() {
             className="text-muted-foreground max-w-xl mx-auto "
             style={{ animationDelay: "200ms" }}
           >
-            Have a project in mind or just want to say hello? Feel free to reach
-            out.
+            Email me at saifurrehman7224@gmail.com to discuss a project.
+            The form below is a preview and does not send messages.
           </p>
         </div>
 
@@ -137,7 +137,7 @@ export default function ContactSection() {
               className="w-full rounded-full scale-transition"
               disabled={isSubmitting}
             >
-              {isSubmitting ? "Sending..." : "Send Message"}
+              {isSubmitting ? "Testing..." : "Test Form"}
             </Button>
           </form>
         </div>

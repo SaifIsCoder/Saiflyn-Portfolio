@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Github, Linkedin, Twitter } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
@@ -71,9 +71,9 @@ export default function Hero() {
             className="text-4xl md:text-6xl lg:text-7xl font-heading font-bold tracking-tight"
             variants={item}
           >
-            Developer. Creator. <br className="hidden sm:inline" />
+            Saif Ur Rehman <br className="hidden sm:inline" />
             <span className="text-primary relative">
-              Problem Solver.
+              Web &amp; Mobile Developer
               <span className="absolute -bottom-2 left-0 right-0 h-1 bg-primary/30 rounded-full"></span>
             </span>
           </motion.h1>
@@ -83,8 +83,8 @@ export default function Hero() {
             className="max-w-[700px] text-lg md:text-xl text-muted-foreground"
             variants={item}
           >
-            I build exceptional digital experiences that live at the
-            intersection of design and technology.
+            I build web and mobile applications that use AI to answer questions,
+            analyze data, and provide personalized guidance.
           </motion.p>
 
           {/* Tagline */}
@@ -92,7 +92,7 @@ export default function Hero() {
             className="text-sm text-muted-foreground px-4 py-2 rounded-full bg-background/80 backdrop-blur-sm border"
             variants={item}
           >
-            Turning complex problems into elegant solutions since 2015
+            Based in Sargodha, Pakistan · Building apps since 2024
           </motion.div>
 
           {/* CTA Buttons */}
@@ -120,7 +120,7 @@ export default function Hero() {
                 asChild
                 className="rounded-full px-8"
               >
-                <Link href="/contact">Get In Touch</Link>
+                <Link href="#contact">Get In Touch</Link>
               </Button>
             </motion.div>
           </motion.div>
@@ -128,7 +128,7 @@ export default function Hero() {
           {/* Social Links */}
           <motion.div className="flex space-x-4 mt-8" variants={item}>
             <motion.a
-              href="https://github.com/PriyanshuGupta28"
+              href="https://github.com/SaifIsCoder"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 rounded-full bg-background/80 backdrop-blur-sm border shadow-sm hover:bg-muted/80 transition-colors"
@@ -139,7 +139,7 @@ export default function Hero() {
               <span className="sr-only">GitHub</span>
             </motion.a>
             <motion.a
-              href="www.linkedin.com/in/priyanshukrgupta/"
+              href="https://www.linkedin.com/in/saif-ur-rehman-733138284/"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 rounded-full bg-background/80 backdrop-blur-sm border shadow-sm hover:bg-muted/80 transition-colors"
@@ -150,15 +150,15 @@ export default function Hero() {
               <span className="sr-only">LinkedIn</span>
             </motion.a>
             <motion.a
-              href="https://x.com/28Priyanshu2001"
+              href="mailto:saifurrehman7224@gmail.com"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 rounded-full bg-background/80 backdrop-blur-sm border shadow-sm hover:bg-muted/80 transition-colors"
               whileHover={{ y: -5 }}
               whileTap={{ scale: 0.9 }}
             >
-              <Twitter className="h-5 w-5" />
-              <span className="sr-only">Twitter</span>
+              <Mail className="h-5 w-5" />
+              <span className="sr-only">Email</span>
             </motion.a>
           </motion.div>
         </motion.div>

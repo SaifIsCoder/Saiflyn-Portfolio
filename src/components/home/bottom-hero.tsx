@@ -30,14 +30,14 @@ export default function BottomHero() {
   }, []);
 
   const skills = [
-    "Front-end Development",
-    "Back-end Systems",
-    "Database Design",
-    "API Integration",
-    "UI/UX Design",
-    "Performance Optimization",
-    "Testing & QA",
-    "DevOps",
+    "React",
+    "Next.js",
+    "React Native",
+    "Expo",
+    "Node.js",
+    "FastAPI",
+    "PostgreSQL",
+    "Supabase",
   ];
 
   return (
@@ -55,14 +55,13 @@ export default function BottomHero() {
             )}
           >
             <h2 className="text-3xl font-bold mb-6 text-gradient">
-              Transforming Ideas Into <br />
-              Digital Excellence
+              What I Use to Build <br />
+              Web and Mobile Apps
             </h2>
             <p className="text-muted-foreground mb-6">
-              With expertise in both frontend and backend technologies, I create
-              seamless, scalable solutions that provide real value. Every line
-              of code is written with purpose, performance, and future
-              maintainability in mind.
+              I use React and Next.js for the web and React Native with Expo
+              for mobile apps. I build APIs with Node.js or Python and use
+              PostgreSQL to store data.
             </p>
             <div className="flex flex-wrap gap-3 justify-center md:justify-start">
               {skills.map((skill, index) => (

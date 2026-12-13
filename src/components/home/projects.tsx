@@ -11,37 +11,37 @@ import { Button } from "@/components/ui/button";
 // Project data
 const projects = [
   {
-    id: "ecommerce-platform",
-    title: "E-Commerce Platform",
+    id: "unimate-mobile-frontend",
+    title: "uniMate",
     description:
-      "A modern e-commerce platform with cart functionality, user authentication, and payment processing.",
+      "Students can check their timetable, track assignments, and see attendance and grades in one place.",
     image:
       "https://images.unsplash.com/photo-1746311372686-e164b0bcb333?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Stripe"],
-    github: "https://github.com",
-    live: "https://example.com",
+    tags: ["React Native", "React", "Node.js", "Express"],
+    github: "https://github.com/SaifIsCoder/unimate-mobile-frontend",
+    live: "https://github.com/SaifIsCoder/unimate-mobile-frontend#readme",
   },
   {
-    id: "task-management",
-    title: "Task Management App",
+    id: "vetopia",
+    title: "Vetopia",
     description:
-      "A collaborative task management application with real-time updates and team functionality.",
+      "Pet owners can find a vet, book an appointment, and share their pet’s health records during a remote consultation.",
     image:
       "https://images.unsplash.com/photo-1746311372686-e164b0bcb333?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    tags: ["React", "Firebase", "Tailwind CSS", "Redux"],
-    github: "https://github.com",
-    live: "https://example.com",
+    tags: ["React Native", "Expo", "TypeScript", "Supabase"],
+    github: "https://github.com/SaifIsCoder/vetopia",
+    live: "https://github.com/SaifIsCoder/vetopia#readme",
   },
   {
-    id: "portfolio-website",
-    title: "Portfolio Website",
+    id: "neonutricare-mobileapp",
+    title: "NeoNutriCare",
     description:
-      "A customizable portfolio template for developers to showcase their work and skills.",
+      "Families can answer a questionnaire about newborn nutrition and explore maternal health guidance.",
     image:
       "https://images.unsplash.com/photo-1746311372686-e164b0bcb333?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    tags: ["Next.js", "Framer Motion", "Tailwind CSS"],
-    github: "https://github.com",
-    live: "https://example.com",
+    tags: ["Python", "FastAPI", "Random Forest", "RAG"],
+    github: "https://github.com/SaifIsCoder/neonutricare-mobileapp",
+    live: "https://github.com/SaifIsCoder/neonutricare-mobileapp#readme",
   },
 ];
 
@@ -65,8 +65,7 @@ export default function Projects() {
               Featured Projects
             </h2>
             <p className="max-w-[700px] mx-auto text-muted-foreground">
-              A selection of my recent work. Each project is unique and solves
-              specific problems.
+              Three apps I’ve worked on for students, pet owners, and families.
             </p>
           </div>
 
@@ -192,14 +191,14 @@ function ProjectCard({ project }: { project: Project }) {
               whileTap={{ scale: 0.95 }}
             >
               <ExternalLink className="h-4 w-4 mr-1" />
-              Live Demo
+              README
             </motion.a>
           )}
         </div>
       </div>
 
       {/* View Details Link */}
-      <Link href={`/projects/${project.id}`} className="absolute inset-0">
+      <Link href={`https://github.com/SaifIsCoder/${project.id}`} className="absolute inset-0">
         <span className="sr-only">View {project.title} details</span>
       </Link>
     </motion.div>
