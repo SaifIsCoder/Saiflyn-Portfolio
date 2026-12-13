@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Mail, MapPin, Phone, User } from "lucide-react";
+import { ArrowLeft, Mail, MapPin, Link2, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -31,8 +31,8 @@ const Contact = () => {
     setIsSubmitting(true);
 
     setTimeout(() => {
-      toast("Message sent!", {
-        description: "Thank you for your message. We'll get back to you soon.",
+      toast("Form preview complete", {
+        description: "No message was sent. Email me at saifurrehman7224@gmail.com.",
       });
 
       setFormData({
@@ -70,9 +70,9 @@ const Contact = () => {
               className="text-muted-foreground mb-8 max-w-md "
               style={{ animationDelay: "200ms" }}
             >
-              I&apos;m always interested in new opportunities, collaborations,
-              or just chatting about web development and design. Feel free to
-              reach out!
+              Building a web or mobile app, or adding AI to an existing product?
+              Email me or message me on LinkedIn. Tell me what you’re building
+              and where you’d like my help.
             </p>
 
             <div className="space-y-6 " style={{ animationDelay: "300ms" }}>
@@ -84,10 +84,10 @@ const Contact = () => {
                   <h3 className="font-medium">Email</h3>
                   <p className="text-muted-foreground">
                     <a
-                      href="mailto:hello@devspro.com"
+                      href="mailto:saifurrehman7224@gmail.com"
                       className="hover-underline"
                     >
-                      hello@devspro.com
+                      saifurrehman7224@gmail.com
                     </a>
                   </p>
                 </div>
@@ -95,13 +95,17 @@ const Contact = () => {
 
               <div className="flex items-start space-x-4">
                 <div className="bg-secondary dark:bg-accent p-3 rounded-full">
-                  <Phone className="h-5 w-5" />
+                  <Link2 className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="font-medium">Phone</h3>
+                  <h3 className="font-medium">Profiles</h3>
                   <p className="text-muted-foreground">
-                    <a href="tel:+12345678901" className="hover-underline">
-                      +1 (234) 567-8901
+                    <a href="https://www.linkedin.com/in/saif-ur-rehman-733138284/" className="hover-underline">
+                      LinkedIn
+                    </a>
+                    {" · "}
+                    <a href="https://github.com/SaifIsCoder" className="hover-underline">
+                      GitHub
                     </a>
                   </p>
                 </div>
@@ -114,7 +118,7 @@ const Contact = () => {
                 <div>
                   <h3 className="font-medium">Location</h3>
                   <p className="text-muted-foreground">
-                    San Francisco, California
+                    Sargodha, Pakistan
                   </p>
                 </div>
               </div>
@@ -125,9 +129,9 @@ const Contact = () => {
               style={{ animationDelay: "400ms" }}
             >
               <iframe
-                title="Map"
+                title="Map of Sargodha, Pakistan"
                 className="w-full h-64 md:h-80 rounded-lg border border-border"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d100939.98555098464!2d-122.50764017948262!3d37.75781499657633!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80859a6d00690021%3A0x4a501367f076adff!2sSan%20Francisco%2C%20CA%2C%20USA!5e0!3m2!1sen!2sus!4v1620796071182!5m2!1sen!2sus"
+                src="https://www.google.com/maps?q=Sargodha%2C%20Pakistan&amp;z=12&amp;output=embed"
                 loading="lazy"
               ></iframe>
             </div>
@@ -137,7 +141,7 @@ const Contact = () => {
             className="bg-card rounded-lg shadow-sm p-6 md:p-8 ring-transition "
             style={{ animationDelay: "500ms" }}
           >
-            <h2 className="text-2xl font-bold mb-6">Send a Message</h2>
+            <h2 className="text-2xl font-bold mb-6">Contact Form Preview</h2>
 
             <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
@@ -184,7 +188,7 @@ const Contact = () => {
                 <Input
                   id="subject"
                   name="subject"
-                  placeholder="Subject of your message"
+                  placeholder="Web app, mobile app, or AI integration"
                   value={formData.subject}
                   onChange={handleChange}
                   required
@@ -198,7 +202,7 @@ const Contact = () => {
                 <Textarea
                   id="message"
                   name="message"
-                  placeholder="Your message"
+                  placeholder="Preview only. Please email me directly to send a message."
                   value={formData.message}
                   onChange={handleChange}
                   rows={5}
@@ -211,7 +215,7 @@ const Contact = () => {
                 className="w-full rounded-full scale-transition"
                 disabled={isSubmitting}
               >
-                {isSubmitting ? "Sending..." : "Send Message"}
+                {isSubmitting ? "Testing..." : "Test Form"}
               </Button>
             </form>
           </div>

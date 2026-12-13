@@ -3,8 +3,8 @@ import { Metadata } from "next";
 import React from "react";
 
 export const metadata: Metadata = {
-  title: "Contact | DevsPro",
-  description: "Created by devsloka.in ",
+  title: "Contact | Saif Ur Rehman",
+  description: "Contact Saif Ur Rehman in Sargodha, Pakistan, about web development, mobile apps, and AI integration.",
 };
 const ContactPage = () => {
   return (
