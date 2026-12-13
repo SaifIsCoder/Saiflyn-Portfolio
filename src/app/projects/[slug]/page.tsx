@@ -9,10 +9,17 @@ export async function generateStaticParams() {
   return projectsData.map((project) => ({ slug: project.slug }));
 }
 
-export const metadata: Metadata = {
-  title: `${projectsData[0].title} | DevsPro`,
-  description: "Created by devsloka.in ",
-};
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { slug } = await params;
+  const project = projectsData.find((item) => item.slug === slug);
+  if (!project) notFound();
+
+  return {
+    title: `${project.title} | Saif Ur Rehman`,
+    description: project.description,
+  };
+}
+
 export default async function ProjectDetailPage({
   params,
 }: {

@@ -46,8 +46,9 @@ const Projects = () => {
             className="text-muted-foreground max-w-2xl "
             style={{ animationDelay: "200ms" }}
           >
-            A collection of my work across various domains, technologies, and
-            platforms. Click on any project to learn more about it.
+            My work spans web and mobile apps, developer tools, and APIs.
+            Explore how I build everything from a SaaS starter to a sports
+            league scheduler.
           </p>
         </div>
 

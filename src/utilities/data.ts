@@ -14,22 +14,20 @@ export interface ProjectItem {
 
 export const projectsData: ProjectItem[] = [
   {
-    title: "Finance Dashboard",
+    title: "uniMate",
     description:
-      "A comprehensive financial analytics platform with real-time data visualization.",
+      "Students can check attendance, track deadlines, and review grades alongside their weekly timetable.",
     longDescription:
-      "Finance Dashboard is a comprehensive financial analytics platform designed for businesses and individuals to track, analyze, and visualize their financial data in real-time. The application provides intuitive dashboards, interactive charts, and detailed reports that help users make data-driven financial decisions.\n\nUsing modern web technologies, the platform offers a seamless user experience with responsive design and real-time updates. The dashboard includes expense tracking, income management, budget planning, investment monitoring, and financial goal setting features.",
+      "I built uniMate for my final-year project at the University of Sargodha. Students can see their next class, check assignment deadlines, and read department announcements in one mobile app.\n\nTeachers and administrators manage academic records through a web dashboard. I connected both clients to a shared backend and integrated Gemini to help students understand their academic performance.",
     features: [
-      "Real-time financial data visualization",
-      "Interactive charts and graphs",
-      "Expense categorization and tracking",
-      "Budget planning and monitoring",
-      "Financial report generation",
-      "Data export capabilities",
-      "Mobile-responsive design",
+      "Daily and weekly class schedules",
+      "Assignment and quiz tracking",
+      "Attendance alerts and grade summaries",
+      "Firebase notifications for academic updates",
+      "AI-assisted academic performance analysis",
     ],
     challenges:
-      "One of the main challenges was implementing real-time data updates while maintaining optimal performance. We solved this by using WebSockets for critical updates and implementing efficient data caching strategies. Another challenge was creating intuitive data visualizations that could convey complex financial information clearly to users with varying levels of financial literacy.",
+      "Students, teachers, and administrators need different levels of access to the same records. I implemented role-based permissions in the backend and synchronized updates across the web dashboard and mobile app.",
     image:
       "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=800",
     images: [
@@ -37,28 +35,24 @@ export const projectsData: ProjectItem[] = [
       "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800",
       "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800",
     ],
-    tech: ["React", "TypeScript", "Chart.js", "TailwindCSS"],
-    github: "https://github.com",
-    live: "https://example.com",
-    slug: "finance-dashboard",
+    tech: ["React Native", "React", "Node.js", "PostgreSQL", "Firebase", "Gemini API"],
+    github: "https://github.com/SaifIsCoder/unimate-mobile-frontend",
+    slug: "unimate",
   },
   {
-    title: "E-commerce Platform",
+    title: "Vetopia",
     description:
-      "Modern shopping experience with advanced filtering and payment processing.",
+      "Pet owners can find a vet, book a visit, and discuss their pet’s health over a video call.",
     longDescription:
-      "This e-commerce platform provides a complete online shopping experience with a focus on user experience and performance. It features a robust product catalog, advanced filtering and search capabilities, secure checkout process, and comprehensive user accounts.\n\nBuilt with Next.js for optimal performance and SEO, the application uses server-side rendering for fast page loads and a seamless shopping experience. The platform integrates with Stripe for secure payment processing and MongoDB for flexible data storage.",
+      "Vetopia brings vet discovery, appointments, and pet health records into one mobile app. Owners can create a profile for each pet and review past prescriptions before a consultation.\n\nI built the authentication and navigation flows in React Native and worked on appointment booking and real-time consultations.",
     features: [
-      "Product catalog with categories and tagging",
-      "Advanced filtering and search functionality",
-      "User accounts and order history",
-      "Secure checkout with Stripe integration",
-      "Responsive design for all devices",
-      "SEO optimization",
-      "Inventory management",
+      "Individual pet profiles",
+      "Veterinarian search and appointment booking",
+      "Health records and prescription history",
+      "Remote consultations with LiveKit and WebRTC",
     ],
     challenges:
-      "The main challenge was building a performant application that could handle thousands of products while maintaining fast search and filtering capabilities. We implemented efficient database indexing and search algorithms to ensure quick response times. Another challenge was creating a seamless checkout flow that prioritized security while minimizing friction for users.",
+      "Pet health records need access controls even when someone requests data directly from the database. I used Supabase Row Level Security to enforce permissions for individual records.",
     image:
       "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800",
     images: [
@@ -66,28 +60,24 @@ export const projectsData: ProjectItem[] = [
       "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800",
       "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800",
     ],
-    tech: ["Next.js", "Stripe", "MongoDB", "Redux"],
-    github: "https://github.com",
-    live: "https://example.com",
-    slug: "ecommerce-platform",
+    tech: ["React Native", "Expo", "TypeScript", "Supabase", "LiveKit", "WebRTC"],
+    github: "https://github.com/SaifIsCoder/vetopia",
+    slug: "vetopia",
   },
   {
-    title: "Task Management App",
+    title: "NeoNutriCare",
     description:
-      "Collaborative project management tool with drag-and-drop functionality.",
+      "Families can complete a newborn nutrition risk questionnaire and ask questions about maternal health.",
     longDescription:
-      "The Task Management App is a collaborative project management tool designed to help teams organize their work efficiently. With an intuitive kanban-style interface, teams can visualize their workflow and track progress on projects and tasks.\n\nThe application features drag-and-drop functionality for easy task management, real-time updates for team collaboration, file attachments, comments, and deadline tracking. Built with Vue.js and Firebase, it offers a responsive and real-time experience across devices.",
+      "NeoNutriCare combines a newborn nutrition screening questionnaire with a maternal health information service. I built a FastAPI endpoint that uses a Random Forest model to estimate nutritional risk from questionnaire responses.\n\nFor questions about maternal health, the app searches a collection of reference materials and passes relevant passages to Gemini to inform its answers.",
     features: [
-      "Kanban-style board with customizable columns",
-      "Drag-and-drop task management",
-      "Real-time updates and collaboration",
-      "Task assignments and deadlines",
-      "File attachments and comments",
-      "Task filtering and search",
-      "Project templates and task checklists",
+      "Questionnaire-based nutrition risk screening",
+      "Random Forest predictions through a Python API",
+      "Search across maternal health reference materials",
+      "AI-generated answers based on retrieved passages",
     ],
     challenges:
-      "Implementing a smooth drag-and-drop experience that worked well across devices was particularly challenging. We utilized the DnD Kit library and implemented custom optimizations to ensure responsive performance on both desktop and mobile. Another challenge was managing real-time updates efficiently without overwhelming the database with requests.",
+      "A question can use different wording from the reference material. I used vector embeddings to find passages with a similar meaning and supplied those passages to Gemini alongside the question.",
     image:
       "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800",
     images: [
@@ -95,8 +85,68 @@ export const projectsData: ProjectItem[] = [
       "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800",
       "https://images.unsplash.com/photo-1500673922987-e212871fec22?auto=format&fit=crop&w=800",
     ],
-    tech: ["Vue.js", "Firebase", "Tailwind CSS", "DnD Kit"],
-    github: "https://github.com",
-    slug: "task-management",
+    tech: ["Python", "FastAPI", "Random Forest", "Gemini API", "Supabase"],
+    github: "https://github.com/SaifIsCoder/neonutricare-mobileapp",
+    slug: "neonutricare",
+  },
+  {
+    title: "BaseBolt CLI",
+    description:
+      "An interactive command-line tool that creates a Next.js SaaS starter with your choice of authentication and database.",
+    longDescription:
+      "BaseBolt turns the setup decisions for a new SaaS project into a series of terminal prompts. Developers name their app, choose a template, and pick the services they want to use.\n\nThe CLI uses those answers to generate a Next.js project and save its configuration. Developers can also select features such as a blog, a waitlist, and dark mode.",
+    features: [
+      "Interactive setup with project name validation",
+      "NextAuth or Supabase authentication",
+      "Supabase or Neon database options",
+      "Optional marketing pages, blog, and waitlist",
+    ],
+    challenges:
+      "Each setup choice affects the files a project needs. BaseBolt collects the answers in a typed configuration so the project generator and the saved settings use the same choices.",
+    image: "/basebolt.svg",
+    images: ["/basebolt.svg"],
+    tech: ["TypeScript", "Node.js", "Next.js", "Clack"],
+    github: "https://github.com/SaifIsCoder/basebolt-cli",
+    slug: "basebolt-cli",
+  },
+  {
+    title: "NasCON 2026",
+    description:
+      "A sports league backend that schedules matches, manages team rosters, and calculates standings across tournament formats.",
+    longDescription:
+      "This backend was built for the NasCON 2026 app development competition. It supports multi-sport leagues and club operations, from player transfers to live score updates.\n\nOrganizers can generate fixtures for round-robin, Swiss, and elimination tournaments. The standings service ranks teams and applies head-to-head results and other tiebreakers.",
+    features: [
+      "Fixture generation for three tournament formats",
+      "Roster management and player transfers",
+      "Live score broadcasts",
+      "League tables with head-to-head tiebreakers",
+    ],
+    challenges:
+      "Tournament formats follow different pairing rules. The backend separates fixture generation from the HTTP routes and tests scheduling and standings independently.",
+    image: "/nascon.svg",
+    images: ["/nascon.svg"],
+    tech: ["Node.js", "Express", "PostgreSQL", "Redis", "Docker"],
+    github: "https://github.com/SaifIsCoder/NasCON-2026",
+    slug: "nascon-2026",
+  },
+  {
+    title: "Diabetic Retinopathy Detection",
+    description:
+      "A computer vision research project that classifies retinal photographs into five diabetic retinopathy severity levels.",
+    longDescription:
+      "This academic project explores retinal image classification using the DDR dataset. A Flask API runs a DenseNet-121 model to predict one of five ordered severity categories.\n\nThe API checks each upload before classification. Pillow checks the file and image format, then Gemini evaluates whether the image shows the retina. The project is an academic prototype.",
+    features: [
+      "Image format and dimension checks with Pillow",
+      "Gemini validation of retinal photographs",
+      "Five-category classification with DenseNet-121",
+      "Dockerized Flask inference API",
+    ],
+    challenges:
+      "A valid image file can still contain an unrelated photograph. The API separates file checks from image content checks and rejects uncertain inputs before classification.",
+    image: "/retinopathy.svg",
+    images: ["/retinopathy.svg"],
+    tech: ["Python", "TensorFlow", "DenseNet-121", "Flask", "Gemini API"],
+    github: "https://github.com/SaifIsCoder/diabetic",
+    slug: "diabetic-retinopathy-detection",
   },
 ];

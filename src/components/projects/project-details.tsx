@@ -104,7 +104,7 @@ const ProjectDetail = ({ project }: { project: ProjectItem }) => {
                 >
                   <Image
                     src={img}
-                    alt={`${project.title} screenshot ${idx + 1}`}
+                    alt={`${project.title} illustration ${idx + 1}`}
                     width={800}
                     height={600}
                     className="object-cover aspect-video w-full h-[500px]"

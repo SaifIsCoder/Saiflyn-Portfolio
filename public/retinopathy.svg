@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#112746"/><stop offset="1" stop-color="#205a83"/></linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.5" fill="white" opacity=".2"/></pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#dots)"/>
+  <path d="M158 225Q400-35 642 225Q400 485 158 225Z" fill="#ddf6fa"/>
+  <circle cx="400" cy="225" r="115" fill="#103454"/>
+  <circle cx="400" cy="225" r="96" stroke="#66e2df" stroke-width="12" fill="#195374"/>
+  <circle cx="400" cy="225" r="73" fill="none" stroke="#76ddd7" stroke-dasharray="3 7" stroke-width="25"/>
+  <circle cx="400" cy="225" r="52" fill="#081a35"/>
+  <circle cx="428" cy="198" r="16" fill="white"/>
+  <path d="M152 150V86h72m352 0h72v64m0 150v64h-72m-352 0h-72v-64" stroke="#65e6e1" stroke-width="7" fill="none"/>
+</svg>

@@ -2,8 +2,8 @@ import Projects from "@/components/projects/project-comp";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Projects | DevsPro",
-  description: "Created by devsloka.in ",
+  title: "Projects | Saif Ur Rehman",
+  description: "Explore Saif Ur Rehman’s web and mobile apps, developer tools, sports league backend, and machine learning projects.",
 };
 
 const ProjectsPage = () => {
