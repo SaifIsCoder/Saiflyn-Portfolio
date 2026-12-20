@@ -1,4 +1,4 @@
-import { Github } from "lucide-react";
+import { FiGithub as Github } from "react-icons/fi";
 import snapshot from "@/utilities/github-snapshot.json";
 
 const profile = "https://github.com/SaifIsCoder";

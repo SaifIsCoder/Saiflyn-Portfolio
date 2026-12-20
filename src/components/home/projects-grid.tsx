@@ -4,7 +4,8 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { Github, ExternalLink, Code, Filter } from "lucide-react";
+import { ExternalLink, Code, Filter } from "lucide-react";
+import { FiGithub as Github } from "react-icons/fi";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {

@@ -2,7 +2,7 @@
 import TechIcon from "@/components/tech-icon";
 
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView } from "motion/react";
 import {
   Briefcase,
   MapPin,

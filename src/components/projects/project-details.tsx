@@ -4,7 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { ArrowLeft, Github, Link2 } from "lucide-react";
+import { ArrowLeft, Link2 } from "lucide-react";
+import { FiGithub as Github } from "react-icons/fi";
 import { ProjectItem } from "@/utilities/data";
 import { motion } from "motion/react";
 
@@ -25,7 +26,7 @@ const ProjectDetail = ({ project }: { project: ProjectItem }) => {
       opacity: 1,
       y: 0,
       filter: "blur(0px)",
-      transition: { duration: 0.8, ease: "easeOut" },
+      transition: { duration: 0.8, ease: "easeOut" as const },
     },
   };
 
