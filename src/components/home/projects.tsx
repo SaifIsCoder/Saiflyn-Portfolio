@@ -3,47 +3,46 @@ import TechIcon from "@/components/tech-icon";
 
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Monitor, Smartphone } from "lucide-react";
 import { FiGithub as Github } from "react-icons/fi";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import unimateCover from "../../../public/unimate.svg";
 import vetopiaCover from "../../../public/vetopia.svg";
-import neonutricareCover from "../../../public/neonutricare.svg";
+import baseboltCover from "../../../public/basebolt.svg";
 
-// Project data
 const projects = [
   {
-    id: "unimate-mobile-frontend",
-    title: "uniMate",
-    description:
-      "Students can check their timetable, track assignments, and see attendance and grades in one place.",
-    image: unimateCover,
-    tags: ["React Native", "React", "Node.js", "Express"],
-    github: "https://github.com/SaifIsCoder/unimate-mobile-frontend",
-    live: "https://github.com/SaifIsCoder/unimate-mobile-frontend#readme",
-  },
-  {
-    id: "vetopia",
     title: "Vetopia",
+    category: "Mobile app",
+    icon: Smartphone,
     description:
-      "Pet owners can find a vet, book an appointment, and share their pet’s health records during a remote consultation.",
+      "Pet owners can find a vet, book an appointment, and share health records during a video call.",
     image: vetopiaCover,
-    tags: ["React Native", "Expo", "TypeScript", "Supabase"],
+    tags: ["React Native", "Expo", "LiveKit"],
     github: "https://github.com/SaifIsCoder/vetopia",
-    live: "https://github.com/SaifIsCoder/vetopia#readme",
   },
   {
-    id: "neonutricare-mobileapp",
-    title: "NeoNutriCare",
+    title: "uniMate",
+    category: "Web dashboard",
+    icon: Monitor,
     description:
-      "Families can answer a questionnaire about newborn nutrition and explore maternal health guidance.",
-    image: neonutricareCover,
-    tags: ["Python", "FastAPI", "Random Forest", "RAG"],
-    github: "https://github.com/SaifIsCoder/neonutricare-mobileapp",
-    live: "https://github.com/SaifIsCoder/neonutricare-mobileapp#readme",
+      "Teachers and administrators can record attendance and manage academic records that sync with the student app.",
+    image: unimateCover,
+    tags: ["Next.js", "React", "TypeScript"],
+    github: "https://github.com/SaifIsCoder/unimate-web-frontend",
+  },
+  {
+    title: "Basebolt",
+    category: "Website",
+    icon: Monitor,
+    description:
+      "Developers can explore the SaaS starter, compare pricing, and follow the setup guide to launch a Next.js app.",
+    image: baseboltCover,
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+    github: "https://github.com/SaifIsCoder/basebolt-marketing",
   },
 ];
 
@@ -67,7 +66,7 @@ export default function Projects() {
               Featured Projects
             </h2>
             <p className="max-w-[700px] mx-auto text-muted-foreground">
-              Three apps I’ve worked on for students, pet owners, and families.
+              A mobile app for pet owners, a university dashboard, and a website for developers.
             </p>
           </div>
 
@@ -75,7 +74,7 @@ export default function Projects() {
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project, index) => (
               <motion.div
-                key={project.id}
+                key={project.github}
                 initial={{ opacity: 0, y: 20 }}
                 animate={
                   isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }
@@ -101,21 +100,17 @@ export default function Projects() {
   );
 }
 
-interface Project {
-  id: string;
-  title: string;
-  description: string;
-  image: StaticImageData;
-  tags: string[];
-  github?: string;
-  live?: string;
-}
+type Project = (typeof projects)[number];
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <motion.div
-      className="group relative overflow-hidden rounded-xl border bg-background shadow-md transition-all h-full"
+    <motion.a
       whileHover={{ y: -5 }}
+      href={project.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`View ${project.title} on GitHub`}
+      className="group relative flex h-full flex-col overflow-hidden rounded-xl border bg-background shadow-md transition-shadow hover:shadow-lg focus-visible:ring-2 focus-visible:ring-ring"
     >
       {/* Creative card design with diagonal split */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-primary/10 z-0" />
@@ -123,24 +118,25 @@ function ProjectCard({ project }: { project: Project }) {
       <div className="absolute bottom-0 left-0 w-16 h-16 bg-primary/5 rounded-tr-[50px] z-0" />
 
       {/* Project Image with creative overlay */}
-      <div className="aspect-video overflow-hidden relative">
+      <div className="aspect-video shrink-0 overflow-hidden relative">
         <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent z-10" />
         <motion.div whileHover={{ scale: 1.05 }} transition={{ duration: 0.3 }}>
           <Image
             src={project.image}
-            alt={project.title}
+            alt=""
             className="h-auto w-full transition-transform"
           />
         </motion.div>
 
         {/* Floating badge */}
-        <div className="absolute top-4 right-4 bg-background/80 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium z-20 border">
-          <TechIcon name={project.tags[0]} />{project.tags[0]}
+        <div className="absolute top-4 right-4 flex items-center gap-1.5 bg-background/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium z-20 border">
+          <project.icon aria-hidden="true" className="size-3.5" />
+          {project.category}
         </div>
       </div>
 
       {/* Project Content */}
-      <div className="p-6 space-y-4 relative z-10">
+      <div className="relative z-10 flex flex-1 flex-col gap-4 p-6">
         <div className="flex items-start justify-between">
           <h3 className="text-xl font-bold">{project.title}</h3>
           <motion.div
@@ -153,8 +149,8 @@ function ProjectCard({ project }: { project: Project }) {
         <p className="text-sm text-muted-foreground">{project.description}</p>
 
         {/* Tags */}
-        <div className="flex flex-wrap gap-2">
-          {project.tags.slice(1).map((tag) => (
+        <div className="mt-auto flex flex-wrap gap-2">
+          {project.tags.map((tag) => (
             <Badge
               key={tag}
               variant="outline"
@@ -166,41 +162,11 @@ function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
 
-        {/* Links */}
-        <div className="flex gap-4 pt-2">
-          {project.github && (
-            <motion.a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground"
-              whileHover={{ x: 2 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Github className="h-4 w-4 mr-1" />
-              GitHub
-            </motion.a>
-          )}
-          {project.live && (
-            <motion.a
-              href={project.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground"
-              whileHover={{ x: 2 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <ExternalLink className="h-4 w-4 mr-1" />
-              README
-            </motion.a>
-          )}
-        </div>
+        <span className="inline-flex items-center gap-1.5 pt-2 text-sm text-muted-foreground group-hover:text-foreground">
+          <Github aria-hidden="true" className="size-4" />
+          View on GitHub
+        </span>
       </div>
-
-      {/* View Details Link */}
-      <Link href={`https://github.com/SaifIsCoder/${project.id}`} className="absolute inset-0">
-        <span className="sr-only">View {project.title} details</span>
-      </Link>
-    </motion.div>
+    </motion.a>
   );
 }
