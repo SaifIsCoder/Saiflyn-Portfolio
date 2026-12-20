@@ -1,7 +1,7 @@
 import {
   siReact, siNextdotjs, siExpo, siNodedotjs, siFastapi, siPostgresql,
   siSupabase, siLivekit, siPython, siGooglegemini, siExpress, siFirebase,
-  siTypescript, siRedis, siDocker, siFlask, siTensorflow, type SimpleIcon,
+  siVite, siReactrouter, siTailwindcss, siFramer, siRedux, siTypescript, siRedis, siDocker, siFlask, siTensorflow, type SimpleIcon,
 } from "simple-icons";
 import { Network, Terminal, Trees, BookOpen } from "lucide-react";
 
@@ -12,6 +12,8 @@ const logos: Record<string, SimpleIcon> = {
   Python: siPython, "Gemini API": siGooglegemini, Express: siExpress,
   Firebase: siFirebase, TypeScript: siTypescript, Redis: siRedis,
   Docker: siDocker, Flask: siFlask, TensorFlow: siTensorflow,
+  Vite: siVite, "React Router": siReactrouter, "Tailwind CSS": siTailwindcss,
+  "Framer Motion": siFramer, "Redux Toolkit": siRedux,
 };
 
 export default function TechIcon({ name }: { name: string }) {
