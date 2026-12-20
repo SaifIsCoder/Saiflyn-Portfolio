@@ -1,4 +1,5 @@
 "use client";
+import TechIcon from "@/components/tech-icon";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -62,6 +63,7 @@ const ProjectDetail = ({ project }: { project: ProjectItem }) => {
               key={tech}
               className="px-3 py-1 bg-secondary dark:bg-accent text-sm rounded-full"
             >
+              <TechIcon name={tech} />
               {tech}
             </span>
           ))}

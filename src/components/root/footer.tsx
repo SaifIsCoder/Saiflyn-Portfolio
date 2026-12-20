@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { Github, Linkedin, Twitter, Mail, Heart } from "lucide-react";
+import { Github, Linkedin, Mail, Heart } from "lucide-react";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -10,22 +10,17 @@ export default function Footer() {
   const socialLinks = [
     {
       icon: <Github className="h-5 w-5" />,
-      href: "https://github.com",
+      href: "https://github.com/SaifIsCoder",
       label: "GitHub",
     },
     {
       icon: <Linkedin className="h-5 w-5" />,
-      href: "https://linkedin.com",
+      href: "https://www.linkedin.com/in/saif-ur-rehman-733138284/",
       label: "LinkedIn",
     },
     {
-      icon: <Twitter className="h-5 w-5" />,
-      href: "https://twitter.com",
-      label: "Twitter",
-    },
-    {
       icon: <Mail className="h-5 w-5" />,
-      href: "mailto:hello@example.com",
+      href: "mailto:saifurrehman7224@gmail.com",
       label: "Email",
     },
   ];
@@ -46,7 +41,7 @@ export default function Footer() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            <Link href="/">DevsPro</Link>
+            <Link href="/">Saif Ur Rehman</Link>
           </motion.div>
 
           {/* Navigation */}
@@ -92,7 +87,7 @@ export default function Footer() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
           >
-            <span>© {currentYear} DevsPro. Made with</span>
+            <span>© {currentYear} Saif Ur Rehman. Made with</span>
             <motion.div
               animate={{
                 scale: [1, 1.2, 1],

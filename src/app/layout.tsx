@@ -15,9 +15,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const siteUrl = process.env.SITE_URL || (domain && `https://${domain}`);
+
 export const metadata: Metadata = {
-  title: "DevsPro | Portfolio",
-  description: "Created by devsloka.in ",
+  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+  openGraph: { type: "website", siteName: "Saif Ur Rehman" },
+  twitter: { card: "summary_large_image" },
+  title: "Saif Ur Rehman | Web & Mobile Developer",
+  description: "Explore Saif Ur Rehman’s web and mobile apps, developer tools, and AI integrations. Based in Sargodha, Pakistan.",
+  authors: [{ name: "Saif Ur Rehman", url: "https://github.com/SaifIsCoder" }],
 };
 
 export default function RootLayout({

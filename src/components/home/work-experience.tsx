@@ -1,4 +1,5 @@
 "use client";
+import TechIcon from "@/components/tech-icon";
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
@@ -138,6 +139,7 @@ export default function WorkExperience() {
                                 variant="outline"
                                 className="bg-background border-primary/20 flex items-center gap-1 rounded-full"
                               >
+                                <TechIcon name={skill} />
                                 {skill}
                               </Badge>
                             ))}

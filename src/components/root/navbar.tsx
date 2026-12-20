@@ -54,13 +54,13 @@ export default function Navbar() {
           >
             <Avatar className="w-8 h-8">
               <AvatarImage
-                src="https://avatars.githubusercontent.com/u/112753528?v=4"
-                alt="Avatar"
+                src="https://avatars.githubusercontent.com/u/152363562?v=4&s=96"
+                alt=""
                 className="rounded-full"
               />
-              <AvatarFallback>C</AvatarFallback>
+              <AvatarFallback>SR</AvatarFallback>
             </Avatar>
-            DevsPro
+            Saif Ur Rehman
           </Link>
 
           {/* Desktop Menu */}

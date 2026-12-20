@@ -1,10 +1,11 @@
 "use client";
+import TechIcon from "@/components/tech-icon";
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { Github, ExternalLink, Code } from "lucide-react";
+import { Github, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -132,7 +133,7 @@ function ProjectCard({ project }: { project: Project }) {
 
         {/* Floating badge */}
         <div className="absolute top-4 right-4 bg-background/80 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium z-20 border">
-          {project.tags[0]}
+          <TechIcon name={project.tags[0]} />{project.tags[0]}
         </div>
       </div>
 
@@ -157,7 +158,7 @@ function ProjectCard({ project }: { project: Project }) {
               variant="outline"
               className="bg-background border-primary/20 flex items-center gap-1"
             >
-              <Code className="h-3 w-3" />
+              <TechIcon name={tag} />
               {tag}
             </Badge>
           ))}

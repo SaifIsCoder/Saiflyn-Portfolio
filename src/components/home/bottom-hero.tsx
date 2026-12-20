@@ -1,4 +1,5 @@
 "use client";
+import TechIcon from "@/components/tech-icon";
 import { Code } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState } from "react";
@@ -22,11 +23,7 @@ export default function BottomHero() {
       observer.observe(sectionRef.current);
     }
 
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
-    };
+    return () => observer.disconnect();
   }, []);
 
   const skills = [
@@ -74,6 +71,7 @@ export default function BottomHero() {
                   )}
                   style={{ transitionDelay: `${index * 100 + 400}ms` }}
                 >
+                  <TechIcon name={skill} />
                   {skill}
                 </span>
               ))}

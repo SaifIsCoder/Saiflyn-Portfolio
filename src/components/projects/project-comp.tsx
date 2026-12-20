@@ -1,6 +1,8 @@
 "use client";
+import TechIcon from "@/components/tech-icon";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "motion/react";
 import { ArrowLeft, Github, LinkIcon } from "lucide-react";
 import { projectsData } from "@/utilities/data";
@@ -68,7 +70,9 @@ const Projects = () => {
                 href={`/projects/${project.slug}`}
                 className="block h-48 overflow-hidden"
               >
-                <img
+                <Image
+                  width={800}
+                  height={450}
                   src={project.image}
                   alt={project.title}
                   className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
@@ -91,6 +95,7 @@ const Projects = () => {
                       key={tech}
                       className="px-2 py-1 bg-secondary dark:bg-accent text-xs rounded-full"
                     >
+                      <TechIcon name={tech} />
                       {tech}
                     </span>
                   ))}

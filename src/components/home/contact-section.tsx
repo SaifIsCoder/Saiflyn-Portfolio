@@ -1,50 +1,6 @@
-"use client";
-import { useRef, useState } from "react";
-import { Mail, User } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { toast } from "sonner";
+import MessageForm from "@/components/contact/message-form";
 
 export default function ContactSection() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const formRef = useRef<HTMLFormElement>(null);
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    // Simulate form submission
-    setTimeout(() => {
-      toast("Preview complete", {
-        description: "No message was sent. Please email saifurrehman7224@gmail.com.",
-      });
-
-      setFormData({
-        name: "",
-        email: "",
-        subject: "",
-        message: "",
-      });
-
-      setIsSubmitting(false);
-    }, 1500);
-  };
-
   return (
     <section id="contact" className="py-20 px-2">
       <div className="container-narrow">
@@ -54,8 +10,8 @@ export default function ContactSection() {
             className="text-muted-foreground max-w-xl mx-auto "
             style={{ animationDelay: "200ms" }}
           >
-            Email me at saifurrehman7224@gmail.com to discuss a project.
-            The form below is a preview and does not send messages.
+            Tell me about your project below or email me at{" "}
+            <a className="underline" href="mailto:saifurrehman7224@gmail.com">saifurrehman7224@gmail.com</a>.
           </p>
         </div>
 
@@ -63,83 +19,7 @@ export default function ContactSection() {
           className="bg-card rounded-lg shadow-sm p-6 md:p-8 max-w-xl mx-auto ring-transition "
           style={{ animationDelay: "300ms" }}
         >
-          <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label htmlFor="name" className="text-sm font-medium">
-                  Name
-                </label>
-                <div className="relative">
-                  <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    id="name"
-                    name="name"
-                    placeholder="Your name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    className="pl-10"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <label htmlFor="email" className="text-sm font-medium">
-                  Email
-                </label>
-                <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    placeholder="Your email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="pl-10"
-                    required
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <label htmlFor="subject" className="text-sm font-medium">
-                Subject
-              </label>
-              <Input
-                id="subject"
-                name="subject"
-                placeholder="Subject of your message"
-                value={formData.subject}
-                onChange={handleChange}
-                required
-              />
-            </div>
-
-            <div className="space-y-2">
-              <label htmlFor="message" className="text-sm font-medium">
-                Message
-              </label>
-              <Textarea
-                id="message"
-                name="message"
-                placeholder="Your message"
-                value={formData.message}
-                onChange={handleChange}
-                rows={5}
-                required
-              />
-            </div>
-
-            <Button
-              type="submit"
-              className="w-full rounded-full scale-transition"
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? "Testing..." : "Test Form"}
-            </Button>
-          </form>
+          <MessageForm />
         </div>
       </div>
     </section>

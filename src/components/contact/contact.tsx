@@ -1,51 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Mail, MapPin, Link2, User } from "lucide-react";
+import { useEffect } from "react";
+import { ArrowLeft, Mail, MapPin, Link2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import MessageForm from "./message-form";
 import Link from "next/link";
-import { toast } from "sonner";
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const formRef = useRef<HTMLFormElement>(null);
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    setTimeout(() => {
-      toast("Form preview complete", {
-        description: "No message was sent. Email me at saifurrehman7224@gmail.com.",
-      });
-
-      setFormData({
-        name: "",
-        email: "",
-        subject: "",
-        message: "",
-      });
-
-      setIsSubmitting(false);
-    }, 1500);
-  };
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -141,83 +102,9 @@ const Contact = () => {
             className="bg-card rounded-lg shadow-sm p-6 md:p-8 ring-transition "
             style={{ animationDelay: "500ms" }}
           >
-            <h2 className="text-2xl font-bold mb-6">Contact Form Preview</h2>
+            <h2 className="text-2xl font-bold mb-6">Send a Message</h2>
 
-            <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
-              <div className="space-y-2">
-                <label htmlFor="name" className="text-sm font-medium">
-                  Name
-                </label>
-                <div className="relative">
-                  <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    id="name"
-                    name="name"
-                    placeholder="Your name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    className="pl-10"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <label htmlFor="email" className="text-sm font-medium">
-                  Email
-                </label>
-                <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    placeholder="Your email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="pl-10"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <label htmlFor="subject" className="text-sm font-medium">
-                  Subject
-                </label>
-                <Input
-                  id="subject"
-                  name="subject"
-                  placeholder="Web app, mobile app, or AI integration"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-
-              <div className="space-y-2">
-                <label htmlFor="message" className="text-sm font-medium">
-                  Message
-                </label>
-                <Textarea
-                  id="message"
-                  name="message"
-                  placeholder="Preview only. Please email me directly to send a message."
-                  value={formData.message}
-                  onChange={handleChange}
-                  rows={5}
-                  required
-                />
-              </div>
-
-              <Button
-                type="submit"
-                className="w-full rounded-full scale-transition"
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? "Testing..." : "Test Form"}
-              </Button>
-            </form>
+            <MessageForm />
           </div>
         </div>
       </div>

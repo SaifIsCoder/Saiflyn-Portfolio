@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Download, Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
@@ -71,8 +71,8 @@ export default function Hero() {
             className="text-4xl md:text-6xl lg:text-7xl font-heading font-bold tracking-tight"
             variants={item}
           >
-            Saif Ur Rehman <br className="hidden sm:inline" />
-            <span className="text-primary relative">
+            Saif Ur Rehman <br />
+            <span className="text-primary relative inline-block text-balance max-sm:text-[clamp(1.35rem,6.8vw,2.25rem)]">
               Web &amp; Mobile Developer
               <span className="absolute -bottom-2 left-0 right-0 h-1 bg-primary/30 rounded-full"></span>
             </span>
@@ -92,12 +92,13 @@ export default function Hero() {
             className="text-sm text-muted-foreground px-4 py-2 rounded-full bg-background/80 backdrop-blur-sm border"
             variants={item}
           >
-            Based in Sargodha, Pakistan · Building apps since 2024
+            <span aria-hidden="true" className="inline-block size-2 rounded-full bg-emerald-500 mr-2" />
+            Open to freelance and full-time roles
           </motion.div>
 
           {/* CTA Buttons */}
           <motion.div
-            className="flex flex-col sm:flex-row gap-4 mt-8"
+            className="flex flex-col sm:flex-row flex-wrap justify-center gap-4 mt-8"
             variants={item}
           >
             <motion.div
@@ -109,6 +110,11 @@ export default function Hero() {
                 <Link href="/projects">View My Work</Link>
               </Button>
             </motion.div>
+            <Button variant="outline" asChild size="lg" className="rounded-full px-8">
+              <a href="/Saif-Ur-Rehman-CV.pdf" download>
+                <Download aria-hidden="true" /> Download CV
+              </a>
+            </Button>
             <motion.div
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -124,6 +130,10 @@ export default function Hero() {
               </Button>
             </motion.div>
           </motion.div>
+
+          <motion.p variants={item} className="text-sm text-muted-foreground">
+            Based in Sargodha, Pakistan · Building apps since 2024
+          </motion.p>
 
           {/* Social Links */}
           <motion.div className="flex space-x-4 mt-8" variants={item}>
