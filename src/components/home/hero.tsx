@@ -30,36 +30,6 @@ export default function Hero() {
 
   return (
     <section className="relative pt-24 pb-12 md:pt-32 md:pb-20 overflow-hidden">
-      {/* Enhanced Background Texture */}
-      <div className="absolute inset-0 z-0">
-        {/* Grid Pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.15] dark:opacity-[0.07]"
-          style={{
-            backgroundImage: `
-              linear-gradient(to right, var(--primary-rgb) 1px, transparent 1px),
-              linear-gradient(to bottom, var(--primary-rgb) 1px, transparent 1px)
-            `,
-            backgroundSize: "40px 40px",
-          }}
-        />
-
-        {/* Diagonal Lines */}
-        <div
-          className="absolute inset-0 opacity-[0.1] dark:opacity-[0.05]"
-          style={{
-            backgroundImage: `repeating-linear-gradient(45deg, var(--primary-rgb), var(--primary-rgb) 1px, transparent 1px, transparent 20px)`,
-          }}
-        />
-
-        {/* Radial Gradient */}
-        <div className="absolute inset-0 bg-gradient-radial from-primary/5 via-transparent to-transparent" />
-
-        {/* Decorative Circles */}
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 rounded-full bg-primary/5 blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-primary/5 blur-3xl" />
-      </div>
-
       <div className="container px-4 md:px-6 relative z-10">
         <motion.div
           className="flex flex-col items-center text-center space-y-8"

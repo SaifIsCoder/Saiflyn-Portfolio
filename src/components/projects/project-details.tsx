@@ -1,4 +1,3 @@
-"use client";
 import TechIcon from "@/components/tech-icon";
 import Link from "next/link";
 import Image from "next/image";
@@ -6,38 +5,14 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { ArrowLeft, Link2 } from "lucide-react";
 import { FiGithub as Github } from "react-icons/fi";
-import { ProjectItem } from "@/utilities/data";
-import { motion } from "motion/react";
+import type { ProjectItem } from "@/utilities/data";
 
 const ProjectDetail = ({ project }: { project: ProjectItem }) => {
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  };
-
-  const viewitem = {
-    hidden: { opacity: 0, y: 20, filter: "blur(10px)" },
-    show: {
-      opacity: 1,
-      y: 0,
-      filter: "blur(0px)",
-      transition: { duration: 0.8, ease: "easeOut" as const },
-    },
-  };
+  const images = project.images ?? [project.image];
 
   return (
-    <motion.section
-      className="py-25"
-      variants={container}
-      initial="hidden"
-      animate="show"
-    >
-      <motion.div className="container mx-auto">
+    <section className="py-25">
+      <div className="container mx-auto">
         <Button asChild variant="ghost" className="mb-6 -ml-3">
           <Link href="/projects">
             <span className="flex items-center gap-2">
@@ -46,19 +21,13 @@ const ProjectDetail = ({ project }: { project: ProjectItem }) => {
             </span>
           </Link>
         </Button>
-        <motion.h1
-          className="text-3xl md:text-4xl font-bold mb-4"
-          variants={viewitem}
-        >
+        <h1 className="text-3xl md:text-4xl font-bold mb-4">
           {project.title}
-        </motion.h1>
-        <motion.p
-          className="text-lg text-muted-foreground mb-8 max-w-2xl"
-          variants={viewitem}
-        >
+        </h1>
+        <p className="text-lg text-muted-foreground mb-8 max-w-2xl">
           {project.description}
-        </motion.p>
-        <motion.div className="flex flex-wrap gap-3 mb-8" variants={viewitem}>
+        </p>
+        <div className="flex flex-wrap gap-3 mb-8">
           {project.tech.map((tech) => (
             <span
               key={tech}
@@ -68,8 +37,8 @@ const ProjectDetail = ({ project }: { project: ProjectItem }) => {
               {tech}
             </span>
           ))}
-        </motion.div>
-        <motion.div className="flex flex-wrap gap-4 mb-12" variants={viewitem}>
+        </div>
+        <div className="flex flex-wrap gap-4 mb-12">
           {project.github && (
             <Button asChild variant="outline" className="gap-2">
               <Link
@@ -94,13 +63,13 @@ const ProjectDetail = ({ project }: { project: ProjectItem }) => {
               </Link>
             </Button>
           )}
-        </motion.div>
-        {project.images?.length ? (
-          <motion.div className="mb-12" variants={viewitem}>
+        </div>
+        {images.length ? (
+          <div className="mb-12">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {project.images.map((img, idx) => (
+              {images.map((img, idx) => (
                 <div
-                  key={idx}
+                  key={img.src}
                   className={`${
                     idx === 0 ? "md:col-span-2" : ""
                   } rounded-lg overflow-hidden shadow-sm`}
@@ -108,19 +77,16 @@ const ProjectDetail = ({ project }: { project: ProjectItem }) => {
                   <Image
                     src={img}
                     alt={`${project.title} illustration ${idx + 1}`}
-                    width={800}
-                    height={600}
-                    className="object-cover aspect-video w-full h-[500px]"
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    fetchPriority={idx === 0 ? "high" : "auto"}
+                    className="h-auto w-full"
                   />
                 </div>
               ))}
             </div>
-          </motion.div>
+          </div>
         ) : null}
-        <motion.div
-          className="prose dark:prose-invert max-w-none"
-          variants={viewitem}
-        >
+        <div className="prose dark:prose-invert max-w-none">
           <h2 className="text-2xl font-bold mb-4">Overview</h2>
           {project.longDescription?.split("\n\n").map((para, i) => (
             <p key={i} className="mb-4">
@@ -150,7 +116,7 @@ const ProjectDetail = ({ project }: { project: ProjectItem }) => {
               <p>{project.challenges}</p>
             </>
           ) : null}
-        </motion.div>
+        </div>
         <Separator className="my-12" />
         <div className="flex justify-between items-center">
           <Button asChild variant="ghost">
@@ -187,8 +153,8 @@ const ProjectDetail = ({ project }: { project: ProjectItem }) => {
             )}
           </div>
         </div>
-      </motion.div>
-    </motion.section>
+      </div>
+    </section>
   );
 };
 

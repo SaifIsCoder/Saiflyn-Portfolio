@@ -4,13 +4,13 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import Image from "next/image";
 import ThemeToggle from "./theme-toggle";
-import { Avatar } from "@radix-ui/react-avatar";
-import { AvatarFallback, AvatarImage } from "../ui/avatar";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [avatarFailed, setAvatarFailed] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -52,14 +52,22 @@ export default function Navbar() {
             href="/"
             className="text-lg font-bold relative group flex items-center gap-2"
           >
-            <Avatar className="w-8 h-8">
-              <AvatarImage
+            {avatarFailed ? (
+              <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-muted text-sm">
+                SR
+              </span>
+            ) : (
+              <Image
                 src="https://avatars.githubusercontent.com/u/152363562?v=4&s=96"
                 alt=""
-                className="rounded-full"
+                width={32}
+                height={32}
+                loading="eager"
+                fetchPriority="low"
+                className="size-8 rounded-full"
+                onError={() => setAvatarFailed(true)}
               />
-              <AvatarFallback>SR</AvatarFallback>
-            </Avatar>
+            )}
             Saif Ur Rehman
           </Link>
 

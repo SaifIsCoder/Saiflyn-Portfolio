@@ -3,12 +3,15 @@ import TechIcon from "@/components/tech-icon";
 
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { FiGithub as Github } from "react-icons/fi";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import unimateCover from "../../../public/unimate.svg";
+import vetopiaCover from "../../../public/vetopia.svg";
+import neonutricareCover from "../../../public/neonutricare.svg";
 
 // Project data
 const projects = [
@@ -17,7 +20,7 @@ const projects = [
     title: "uniMate",
     description:
       "Students can check their timetable, track assignments, and see attendance and grades in one place.",
-    image: "/unimate.svg",
+    image: unimateCover,
     tags: ["React Native", "React", "Node.js", "Express"],
     github: "https://github.com/SaifIsCoder/unimate-mobile-frontend",
     live: "https://github.com/SaifIsCoder/unimate-mobile-frontend#readme",
@@ -27,7 +30,7 @@ const projects = [
     title: "Vetopia",
     description:
       "Pet owners can find a vet, book an appointment, and share their pet’s health records during a remote consultation.",
-    image: "/vetopia.svg",
+    image: vetopiaCover,
     tags: ["React Native", "Expo", "TypeScript", "Supabase"],
     github: "https://github.com/SaifIsCoder/vetopia",
     live: "https://github.com/SaifIsCoder/vetopia#readme",
@@ -37,7 +40,7 @@ const projects = [
     title: "NeoNutriCare",
     description:
       "Families can answer a questionnaire about newborn nutrition and explore maternal health guidance.",
-    image: "/neonutricare.svg",
+    image: neonutricareCover,
     tags: ["Python", "FastAPI", "Random Forest", "RAG"],
     github: "https://github.com/SaifIsCoder/neonutricare-mobileapp",
     live: "https://github.com/SaifIsCoder/neonutricare-mobileapp#readme",
@@ -102,7 +105,7 @@ interface Project {
   id: string;
   title: string;
   description: string;
-  image: string;
+  image: StaticImageData;
   tags: string[];
   github?: string;
   live?: string;
@@ -124,11 +127,9 @@ function ProjectCard({ project }: { project: Project }) {
         <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent z-10" />
         <motion.div whileHover={{ scale: 1.05 }} transition={{ duration: 0.3 }}>
           <Image
-            src={project.image || "/placeholder.svg"}
+            src={project.image}
             alt={project.title}
-            width={600}
-            height={400}
-            className="h-full w-full object-cover transition-transform"
+            className="h-auto w-full transition-transform"
           />
         </motion.div>
 

@@ -1,34 +1,12 @@
-"use client";
 import TechIcon from "@/components/tech-icon";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "motion/react";
 import { ArrowLeft, LinkIcon } from "lucide-react";
 import { FiGithub as Github } from "react-icons/fi";
 import { projectsData } from "@/utilities/data";
 
 const Projects = () => {
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  };
-
-  const viewitem = {
-    hidden: { opacity: 0, y: 20, filter: "blur(10px)" },
-    show: {
-      opacity: 1,
-      y: 0,
-      filter: "blur(0px)",
-      transition: { duration: 0.8, ease: "easeOut" as const },
-    },
-  };
-
   return (
     <section className="py-25">
       <div className="container mx-auto">
@@ -55,28 +33,22 @@ const Projects = () => {
           </p>
         </div>
 
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
-          variants={container}
-          initial="hidden"
-          animate="show"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {projectsData.map((project, index) => (
-            <motion.div
-              key={project.slug + index}
-              variants={viewitem}
+            <div
+              key={project.slug}
               className="bg-card rounded-lg overflow-hidden shadow-sm"
             >
               <Link
                 href={`/projects/${project.slug}`}
-                className="block h-48 overflow-hidden"
+                className="block aspect-video overflow-hidden"
               >
                 <Image
-                  width={800}
-                  height={450}
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                  loading={index < 3 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "auto"}
+                  className="h-auto w-full transition-transform duration-500 hover:scale-105"
                 />
               </Link>
 
@@ -136,9 +108,9 @@ const Projects = () => {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

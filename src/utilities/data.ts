@@ -1,7 +1,15 @@
+import type { StaticImageData } from "next/image";
+import unimateCover from "../../public/unimate.svg";
+import vetopiaCover from "../../public/vetopia.svg";
+import neonutricareCover from "../../public/neonutricare.svg";
+import baseboltCover from "../../public/basebolt.svg";
+import nasconCover from "../../public/nascon.svg";
+import retinopathyCover from "../../public/retinopathy.svg";
+
 export interface ProjectItem {
   title: string;
   description: string;
-  image: string;
+  image: StaticImageData;
   tech: string[];
   github?: string;
   live?: string;
@@ -9,7 +17,7 @@ export interface ProjectItem {
   longDescription?: string;
   features?: string[];
   challenges?: string;
-  images?: string[];
+  images?: StaticImageData[];
 }
 
 export const projectsData: ProjectItem[] = [
@@ -28,8 +36,7 @@ export const projectsData: ProjectItem[] = [
     ],
     challenges:
       "Students, teachers, and administrators need different levels of access to the same records. I implemented role-based permissions in the backend and synchronized updates across the web dashboard and mobile app.",
-    image: "/unimate.svg",
-    images: ["/unimate.svg"],
+    image: unimateCover,
     tech: ["React Native", "React", "Node.js", "PostgreSQL", "Firebase", "Gemini API"],
     github: "https://github.com/SaifIsCoder/unimate-mobile-frontend",
     slug: "unimate",
@@ -48,8 +55,7 @@ export const projectsData: ProjectItem[] = [
     ],
     challenges:
       "Pet health records need access controls even when someone requests data directly from the database. I used Supabase Row Level Security to enforce permissions for individual records.",
-    image: "/vetopia.svg",
-    images: ["/vetopia.svg"],
+    image: vetopiaCover,
     tech: ["React Native", "Expo", "TypeScript", "Supabase", "LiveKit", "WebRTC"],
     github: "https://github.com/SaifIsCoder/vetopia",
     slug: "vetopia",
@@ -68,8 +74,7 @@ export const projectsData: ProjectItem[] = [
     ],
     challenges:
       "A question can use different wording from the reference material. I used vector embeddings to find passages with a similar meaning and supplied those passages to Gemini alongside the question.",
-    image: "/neonutricare.svg",
-    images: ["/neonutricare.svg"],
+    image: neonutricareCover,
     tech: ["Python", "FastAPI", "Random Forest", "Gemini API", "Supabase"],
     github: "https://github.com/SaifIsCoder/neonutricare-mobileapp",
     slug: "neonutricare",
@@ -88,8 +93,7 @@ export const projectsData: ProjectItem[] = [
     ],
     challenges:
       "Each setup choice affects the files a project needs. BaseBolt collects the answers in a typed configuration so the project generator and the saved settings use the same choices.",
-    image: "/basebolt.svg",
-    images: ["/basebolt.svg"],
+    image: baseboltCover,
     tech: ["TypeScript", "Node.js", "Next.js", "Clack"],
     github: "https://github.com/SaifIsCoder/basebolt-cli",
     slug: "basebolt-cli",
@@ -108,8 +112,7 @@ export const projectsData: ProjectItem[] = [
     ],
     challenges:
       "Tournament formats follow different pairing rules. The backend separates fixture generation from the HTTP routes and tests scheduling and standings independently.",
-    image: "/nascon.svg",
-    images: ["/nascon.svg"],
+    image: nasconCover,
     tech: ["Node.js", "Express", "PostgreSQL", "Redis", "Docker"],
     github: "https://github.com/SaifIsCoder/NasCON-2026",
     slug: "nascon-2026",
@@ -128,8 +131,7 @@ export const projectsData: ProjectItem[] = [
     ],
     challenges:
       "A valid image file can still contain an unrelated photograph. The API separates file checks from image content checks and rejects uncertain inputs before classification.",
-    image: "/retinopathy.svg",
-    images: ["/retinopathy.svg"],
+    image: retinopathyCover,
     tech: ["Python", "TensorFlow", "DenseNet-121", "Flask", "Gemini API"],
     github: "https://github.com/SaifIsCoder/diabetic",
     slug: "diabetic-retinopathy-detection",

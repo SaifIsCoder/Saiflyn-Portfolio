@@ -1,0 +1,87 @@
+.background {
+  --mint: #0eae91;
+  --iris: #7964ed;
+  --sky: #368fee;
+  --apricot: #f58a46;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 70% at 0% 20%, #23d8ac15, transparent),
+    radial-gradient(ellipse 48% 74% at 100% 72%, #8c76ff18, transparent);
+}
+
+:global(.dark) .background {
+  --mint: #54ebc4;
+  --iris: #ad93ff;
+  --sky: #68bdff;
+  --apricot: #ffb474;
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(to right, black 10%, #0003 36% 64%, black 90%);
+}
+
+.field span {
+  position: absolute;
+  width: 11px;
+  height: 3px;
+  border-radius: 999px;
+  color: var(--mint);
+  background: currentColor;
+  opacity: 0.58;
+  animation: drift ease-in-out infinite alternate;
+}
+
+:global(.dark) .field span {
+  box-shadow: 0 0 9px color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.field span:nth-child(4n + 2) { color: var(--iris); }
+.field span:nth-child(4n + 3) { color: var(--sky); }
+.field span:nth-child(4n) { color: var(--apricot); }
+.field span:nth-child(3n) { animation-direction: alternate-reverse; }
+
+.field span:nth-child(3n + 1) {
+  width: 5px;
+  height: 5px;
+}
+
+.field span:nth-child(5n) {
+  width: 3px;
+  height: 3px;
+  opacity: 0.4;
+}
+
+.field span:nth-child(11n) {
+  width: 9px;
+  height: 9px;
+  border: 2px solid currentColor;
+  background: transparent;
+}
+
+@keyframes drift {
+  from { transform: translate(-24px, 7vh) rotate(-70deg); }
+  50% { transform: translate(22px, 0) rotate(0deg); }
+  to { transform: translate(-12px, -7vh) rotate(95deg); }
+}
+
+@media (max-width: 640px) {
+  .field {
+    mask-image: linear-gradient(to right, black, #0003 22% 78%, black);
+  }
+
+  .field span:nth-child(n + 37) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field span { animation: none; }
+}
+
+@media print, (forced-colors: active) {
+  .background { display: none; }
+}
