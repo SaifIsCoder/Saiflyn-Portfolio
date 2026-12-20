@@ -6,6 +6,14 @@ import baseboltCover from "../../public/basebolt.svg";
 import nasconCover from "../../public/nascon.svg";
 import retinopathyCover from "../../public/retinopathy.svg";
 
+import wanderlogueCover from "../../public/wanderlogue.webp";
+import slideXCover from "../../public/slide-x.webp";
+import growFreeCover from "../../public/grow-free.webp";
+import formaCover from "../../public/forma.webp";
+import personalPortfolioCover from "../../public/personal-portfolio.webp";
+import gocartE3jvCover from "../../public/gocart-e3jv.webp";
+import baseboltMarketingCover from "../../public/basebolt-marketing.webp";
+
 export interface ProjectItem {
   title: string;
   description: string;
@@ -135,5 +143,82 @@ export const projectsData: ProjectItem[] = [
     tech: ["Python", "TensorFlow", "DenseNet-121", "Flask", "Gemini API"],
     github: "https://github.com/SaifIsCoder/diabetic",
     slug: "diabetic-retinopathy-detection",
+  },
+  {
+    title: "Wanderlogue",
+    description:
+      "A travel journal for sharing stories and discovering destinations by region.",
+    longDescription:
+      "Readers can start with a destination or explore stories from other travelers. A continent filter narrows the gallery, and a featured destination gives each region a visual starting point.",
+    image: wanderlogueCover,
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS"],
+    live: "https://wanderlogue-murex.vercel.app",
+    slug: "wanderlogue",
+  },
+  {
+    title: "SlideX",
+    description:
+      "A presentation tool that turns an outline into slides you can preview and save.",
+    longDescription:
+      "The editor pairs notes with a slide preview so writers can check how their outline reads as a presentation. A sample deck shows how to structure a first draft.",
+    image: slideXCover,
+    tech: ["Next.js", "React", "Tailwind CSS"],
+    live: "https://slide-x-xi.vercel.app",
+    slug: "slide-x",
+  },
+  {
+    title: "GrowFree",
+    description:
+      "An agency website that helps startups compare web, mobile and blockchain development services.",
+    longDescription:
+      "Visitors can browse the development process, read articles on deployment and maintenance, and request a quote from the main navigation.",
+    image: growFreeCover,
+    tech: ["React", "Vite", "React Router", "Tailwind CSS"],
+    live: "https://grow-free.vercel.app",
+    slug: "grow-free",
+  },
+  {
+    title: "Forma",
+    description:
+      "A digital agency site that brings services, pricing and project inquiries together on one page.",
+    longDescription:
+      "The navigation takes visitors straight to features, pricing or common questions. A project inquiry button stays within reach as they compare options.",
+    image: formaCover,
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    live: "https://forma-eight-opal.vercel.app",
+    slug: "forma",
+  },
+  {
+    title: "Personal Portfolio",
+    description:
+      "An earlier version of my portfolio featuring selected web projects and work experience.",
+    longDescription:
+      "I placed project previews and experience on a single page so visitors could scan my work, open my résumé or reach me through my professional profiles.",
+    image: personalPortfolioCover,
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Lenis"],
+    live: "https://saiflyn.vercel.app",
+    slug: "personal-portfolio",
+  },
+  {
+    title: "GoCart",
+    description:
+      "An electronics storefront with product search, category browsing and a shopping cart.",
+    longDescription:
+      "Shoppers can follow a promotion from the homepage or browse the full catalog. Product cards pair photos with prices and ratings to make comparisons easier.",
+    image: gocartE3jvCover,
+    tech: ["Next.js", "React", "Redux Toolkit", "Firebase"],
+    live: "https://gocart-e3jv.vercel.app",
+    slug: "gocart",
+  },
+  {
+    title: "Basebolt Marketing",
+    description:
+      "The product website for Basebolt, a SaaS starter with authentication, billing and team management.",
+    longDescription:
+      "The homepage puts the installation command alongside the supported integrations. Developers can review pricing and open the documentation before starting a project.",
+    image: baseboltMarketingCover,
+    tech: ["Next.js", "TypeScript", "Supabase", "Framer Motion"],
+    live: "https://basebolt.vercel.app",
+    slug: "basebolt-marketing",
   },
 ];
