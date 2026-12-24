@@ -20,6 +20,7 @@ export interface ProjectItem {
   image: StaticImageData;
   tech: string[];
   github?: string;
+  repositories?: { title: string; url: string }[];
   live?: string;
   slug: string;
   longDescription?: string;
@@ -32,22 +33,85 @@ export const projectsData: ProjectItem[] = [
   {
     title: "uniMate",
     description:
-      "Students can check attendance, track deadlines, and review grades alongside their weekly timetable.",
+      "Final-year academic management system combining a student mobile app, staff web dashboard, and backend.",
     longDescription:
-      "I built uniMate for my final-year project at the University of Sargodha. Students can see their next class, check assignment deadlines, and read department announcements in one mobile app.\n\nTeachers and administrators manage academic records through a web dashboard. I connected both clients to a shared backend and integrated Gemini to help students understand their academic performance.",
+      "uniMate is my final-year project at the University of Sargodha. The React Native/Expo student app uses Supabase authentication and PostgreSQL for schedules, attendance, deadlines, grades and department announcements.\n\nThe project also includes a Next.js dashboard for teachers and administrators and a separate Node.js backend repository. The mobile app includes an AI-assisted academic brief and attendance-risk tracking.",
     features: [
       "Daily and weekly class schedules",
       "Assignment and quiz tracking",
       "Attendance alerts and grade summaries",
-      "Firebase notifications for academic updates",
+      "Department announcements and community updates",
       "AI-assisted academic performance analysis",
     ],
     challenges:
       "Students, teachers, and administrators need different levels of access to the same records. I implemented role-based permissions in the backend and synchronized updates across the web dashboard and mobile app.",
     image: unimateCover,
-    tech: ["React Native", "React", "Node.js", "PostgreSQL", "Firebase", "Gemini API"],
+    tech: ["React Native", "Expo", "Next.js", "Node.js", "PostgreSQL", "Supabase"],
     github: "https://github.com/SaifIsCoder/unimate-mobile-frontend",
+    repositories: [
+      { title: "Web dashboard", url: "https://github.com/SaifIsCoder/unimate-web-frontend" },
+      { title: "Backend API", url: "https://github.com/SaifIsCoder/unimate-backend" },
+    ],
     slug: "unimate",
+  },
+  {
+    title: "BaseBolt CLI",
+    description:
+      "An interactive command-line tool that creates a Next.js SaaS starter with your choice of authentication and database.",
+    longDescription:
+      "BaseBolt turns the setup decisions for a new SaaS project into a series of terminal prompts. Developers name their app, choose a template, and pick the services they want to use.\n\nThe CLI uses those answers to generate a Next.js project and save its configuration. Developers can also select features such as a blog, a waitlist, and dark mode. The public CLI scaffolds the free starter; advanced billing and team features are advertised separately, not included in that output.",
+    features: [
+      "Interactive setup with project name validation",
+      "NextAuth or Supabase authentication",
+      "Supabase or Neon database options",
+      "Optional marketing pages, blog, and waitlist",
+    ],
+    challenges:
+      "Each setup choice affects the files a project needs. BaseBolt collects the answers in a typed configuration so the project generator and the saved settings use the same choices.",
+    image: baseboltCover,
+    tech: ["TypeScript", "Node.js", "Next.js", "Clack"],
+    github: "https://github.com/SaifIsCoder/basebolt-cli",
+    live: "https://basebolt.vercel.app",
+    repositories: [{ title: "Product website", url: "https://github.com/SaifIsCoder/basebolt-marketing" }],
+    slug: "basebolt-cli",
+  },
+  {
+    title: "NasCON 2026",
+    description:
+      "A sports league backend that schedules matches, manages team rosters, and calculates standings across tournament formats.",
+    longDescription:
+      "This backend was built for the NasCON 2026 app development competition. It supports multi-sport leagues and club operations, from player transfers to live score updates.\n\nOrganizers can generate fixtures for round-robin, Swiss, and elimination tournaments. The standings service ranks teams and applies head-to-head results and other tiebreakers. The repository documents 108 passing automated tests and a Flutter mobile foundation in progress.",
+    features: [
+      "Fixture generation for three tournament formats",
+      "Roster management and player transfers",
+      "Live score broadcasts",
+      "League tables with head-to-head tiebreakers",
+    ],
+    challenges:
+      "Tournament formats follow different pairing rules. The backend separates fixture generation from the HTTP routes and tests scheduling and standings independently.",
+    image: nasconCover,
+    tech: ["Node.js", "Express", "PostgreSQL", "Redis", "Docker"],
+    github: "https://github.com/SaifIsCoder/NasCON-2026",
+    slug: "nascon-2026",
+  },
+  {
+    title: "NeoNutriCare",
+    description:
+      "An AI-assisted maternal and newborn nutrition screening prototype with questionnaire-based risk estimation and reference-grounded information.",
+    longDescription:
+      "NeoNutriCare combines a React Native/Expo mobile app and a FastAPI service. A Random Forest model estimates nutritional risk from a 14-input questionnaire; Supabase supports authentication and screening history.\n\nA retrieval-augmented generation (RAG) workflow uses maternal health reference materials and Gemini to provide information. This academic prototype is for decision support, not clinical diagnosis; clinical validation has not been established.",
+    features: [
+      "Questionnaire-based nutrition risk screening",
+      "Random Forest predictions through a Python API",
+      "Search across maternal health reference materials",
+      "AI-generated answers based on retrieved passages",
+    ],
+    challenges:
+      "A question can use different wording from the reference material. I used vector embeddings to find passages with a similar meaning and supplied those passages to Gemini alongside the question.",
+    image: neonutricareCover,
+    tech: ["React Native", "Expo", "Python", "FastAPI", "Random Forest", "Gemini API", "Supabase"],
+    github: "https://github.com/SaifIsCoder/neonutricare-mobileapp",
+    slug: "neonutricare",
   },
   {
     title: "Vetopia",
@@ -69,68 +133,11 @@ export const projectsData: ProjectItem[] = [
     slug: "vetopia",
   },
   {
-    title: "NeoNutriCare",
-    description:
-      "Families can complete a newborn nutrition risk questionnaire and ask questions about maternal health.",
-    longDescription:
-      "NeoNutriCare combines a newborn nutrition screening questionnaire with a maternal health information service. I built a FastAPI endpoint that uses a Random Forest model to estimate nutritional risk from questionnaire responses.\n\nFor questions about maternal health, the app searches a collection of reference materials and passes relevant passages to Gemini to inform its answers.",
-    features: [
-      "Questionnaire-based nutrition risk screening",
-      "Random Forest predictions through a Python API",
-      "Search across maternal health reference materials",
-      "AI-generated answers based on retrieved passages",
-    ],
-    challenges:
-      "A question can use different wording from the reference material. I used vector embeddings to find passages with a similar meaning and supplied those passages to Gemini alongside the question.",
-    image: neonutricareCover,
-    tech: ["Python", "FastAPI", "Random Forest", "Gemini API", "Supabase"],
-    github: "https://github.com/SaifIsCoder/neonutricare-mobileapp",
-    slug: "neonutricare",
-  },
-  {
-    title: "BaseBolt CLI",
-    description:
-      "An interactive command-line tool that creates a Next.js SaaS starter with your choice of authentication and database.",
-    longDescription:
-      "BaseBolt turns the setup decisions for a new SaaS project into a series of terminal prompts. Developers name their app, choose a template, and pick the services they want to use.\n\nThe CLI uses those answers to generate a Next.js project and save its configuration. Developers can also select features such as a blog, a waitlist, and dark mode.",
-    features: [
-      "Interactive setup with project name validation",
-      "NextAuth or Supabase authentication",
-      "Supabase or Neon database options",
-      "Optional marketing pages, blog, and waitlist",
-    ],
-    challenges:
-      "Each setup choice affects the files a project needs. BaseBolt collects the answers in a typed configuration so the project generator and the saved settings use the same choices.",
-    image: baseboltCover,
-    tech: ["TypeScript", "Node.js", "Next.js", "Clack"],
-    github: "https://github.com/SaifIsCoder/basebolt-cli",
-    slug: "basebolt-cli",
-  },
-  {
-    title: "NasCON 2026",
-    description:
-      "A sports league backend that schedules matches, manages team rosters, and calculates standings across tournament formats.",
-    longDescription:
-      "This backend was built for the NasCON 2026 app development competition. It supports multi-sport leagues and club operations, from player transfers to live score updates.\n\nOrganizers can generate fixtures for round-robin, Swiss, and elimination tournaments. The standings service ranks teams and applies head-to-head results and other tiebreakers.",
-    features: [
-      "Fixture generation for three tournament formats",
-      "Roster management and player transfers",
-      "Live score broadcasts",
-      "League tables with head-to-head tiebreakers",
-    ],
-    challenges:
-      "Tournament formats follow different pairing rules. The backend separates fixture generation from the HTTP routes and tests scheduling and standings independently.",
-    image: nasconCover,
-    tech: ["Node.js", "Express", "PostgreSQL", "Redis", "Docker"],
-    github: "https://github.com/SaifIsCoder/NasCON-2026",
-    slug: "nascon-2026",
-  },
-  {
     title: "Diabetic Retinopathy Detection",
     description:
       "A computer vision research project that classifies retinal photographs into five diabetic retinopathy severity levels.",
     longDescription:
-      "This academic project explores retinal image classification using the DDR dataset. A Flask API runs a DenseNet-121 model to predict one of five ordered severity categories.\n\nThe API checks each upload before classification. Pillow checks the file and image format, then Gemini evaluates whether the image shows the retina. The project is an academic prototype.",
+      "This academic project explores retinal image classification using the DDR dataset. A Flask API runs a DenseNet-121 model to predict one of five ordered severity categories.\n\nThe API checks each upload before classification. Pillow checks the file and image format, then Gemini evaluates whether the image shows the retina. The project is an academic prototype, not a clinically validated diagnostic tool.",
     features: [
       "Image format and dimension checks with Pillow",
       "Gemini validation of retinal photographs",
@@ -145,26 +152,28 @@ export const projectsData: ProjectItem[] = [
     slug: "diabetic-retinopathy-detection",
   },
   {
-    title: "Wanderlogue",
-    description:
-      "A travel journal for sharing stories and discovering destinations by region.",
-    longDescription:
-      "Readers can start with a destination or explore stories from other travelers. A continent filter narrows the gallery, and a featured destination gives each region a visual starting point.",
-    image: wanderlogueCover,
-    tech: ["React", "TypeScript", "Vite", "Tailwind CSS"],
-    live: "https://wanderlogue-murex.vercel.app",
-    slug: "wanderlogue",
-  },
-  {
     title: "SlideX",
     description:
-      "A presentation tool that turns an outline into slides you can preview and save.",
+      "A browser-based presentation tool that turns a text outline into editable, printable slides.",
     longDescription:
-      "The editor pairs notes with a slide preview so writers can check how their outline reads as a presentation. A sample deck shows how to structure a first draft.",
+      "SlideX pairs an outline editor with slide previews, allowing users to generate, edit and print a presentation in the browser. No login, API key, backend database or draft persistence is required.",
     image: slideXCover,
     tech: ["Next.js", "React", "Tailwind CSS"],
     live: "https://slide-x-xi.vercel.app",
+    github: "https://github.com/SaifIsCoder/slideX",
     slug: "slide-x",
+  },
+  {
+    title: "Wanderlogue",
+    description:
+      "A browser-based travel journal prototype for exploring destinations, saving bookmarks and drafting personal entries.",
+    longDescription:
+      "Built with React, TypeScript, Vite and Tailwind CSS, Wanderlogue lets users browse sample travel stories, filter destinations by region, save bookmarks and draft journal entries. It stores data locally in the browser; multi-user publishing and cloud synchronization are not implemented.",
+    image: wanderlogueCover,
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS"],
+    live: "https://wanderlogue-murex.vercel.app",
+    github: "https://github.com/SaifIsCoder/Wanderlogue",
+    slug: "wanderlogue",
   },
   {
     title: "GrowFree",
@@ -175,6 +184,7 @@ export const projectsData: ProjectItem[] = [
     image: growFreeCover,
     tech: ["React", "Vite", "React Router", "Tailwind CSS"],
     live: "https://grow-free.vercel.app",
+    github: "https://github.com/SaifIsCoder/GrowFree",
     slug: "grow-free",
   },
   {
@@ -186,18 +196,8 @@ export const projectsData: ProjectItem[] = [
     image: formaCover,
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     live: "https://forma-eight-opal.vercel.app",
+    github: "https://github.com/SaifIsCoder/Forma",
     slug: "forma",
-  },
-  {
-    title: "Personal Portfolio",
-    description:
-      "An earlier version of my portfolio featuring selected web projects and work experience.",
-    longDescription:
-      "I placed project previews and experience on a single page so visitors could scan my work, open my résumé or reach me through my professional profiles.",
-    image: personalPortfolioCover,
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Lenis"],
-    live: "https://saiflyn.vercel.app",
-    slug: "personal-portfolio",
   },
   {
     title: "GoCart",
@@ -208,17 +208,31 @@ export const projectsData: ProjectItem[] = [
     image: gocartE3jvCover,
     tech: ["Next.js", "React", "Redux Toolkit", "Firebase"],
     live: "https://gocart-e3jv.vercel.app",
+    github: "https://github.com/SaifIsCoder/gocart",
     slug: "gocart",
   },
   {
     title: "Basebolt Marketing",
     description:
-      "The product website for Basebolt, a SaaS starter with authentication, billing and team management.",
+      "The product website for Basebolt, a Next.js SaaS scaffolding CLI.",
     longDescription:
       "The homepage puts the installation command alongside the supported integrations. Developers can review pricing and open the documentation before starting a project.",
     image: baseboltMarketingCover,
     tech: ["Next.js", "TypeScript", "Supabase", "Framer Motion"],
     live: "https://basebolt.vercel.app",
+    github: "https://github.com/SaifIsCoder/basebolt-marketing",
     slug: "basebolt-marketing",
+  },
+  {
+    title: "Personal Portfolio",
+    description:
+      "An earlier version of my portfolio featuring selected web projects and work experience.",
+    longDescription:
+      "I placed project previews and experience on a single page so visitors could scan my work, open my résumé or reach me through my professional profiles.",
+    image: personalPortfolioCover,
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Lenis"],
+    live: "https://saiflyn.vercel.app",
+    github: "https://github.com/SaifIsCoder/personal-portfolio",
+    slug: "personal-portfolio",
   },
 ];

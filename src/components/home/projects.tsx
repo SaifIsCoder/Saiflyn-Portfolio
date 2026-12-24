@@ -5,46 +5,27 @@ import { useRef } from "react";
 import { motion, useInView } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink, Monitor, Smartphone } from "lucide-react";
-import { FiGithub as Github } from "react-icons/fi";
+import { ArrowUpRight, Code, Monitor, Smartphone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import unimateCover from "../../../public/unimate.svg";
-import vetopiaCover from "../../../public/vetopia.svg";
-import baseboltCover from "../../../public/basebolt.svg";
+import { projectsData } from "@/utilities/data";
 
-const projects = [
-  {
-    title: "Vetopia",
-    category: "Mobile app",
-    icon: Smartphone,
-    description:
-      "Pet owners can find a vet, book an appointment, and share health records during a video call.",
-    image: vetopiaCover,
-    tags: ["React Native", "Expo", "LiveKit"],
-    github: "https://github.com/SaifIsCoder/vetopia",
-  },
-  {
-    title: "uniMate",
-    category: "Web dashboard",
-    icon: Monitor,
-    description:
-      "Teachers and administrators can record attendance and manage academic records that sync with the student app.",
-    image: unimateCover,
-    tags: ["Next.js", "React", "TypeScript"],
-    github: "https://github.com/SaifIsCoder/unimate-web-frontend",
-  },
-  {
-    title: "Basebolt",
-    category: "Website",
-    icon: Monitor,
-    description:
-      "Developers can explore the SaaS starter, compare pricing, and follow the setup guide to launch a Next.js app.",
-    image: baseboltCover,
-    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
-    github: "https://github.com/SaifIsCoder/basebolt-marketing",
-  },
-];
+const featured = {
+  unimate: { category: "Final-year project", icon: Smartphone },
+  "basebolt-cli": { category: "Developer tool", icon: Code },
+  "nascon-2026": { category: "Competition project", icon: Code },
+  neonutricare: { category: "AI & mobile", icon: Smartphone },
+  vetopia: { category: "Mobile app", icon: Smartphone },
+  "diabetic-retinopathy-detection": { category: "Academic AI prototype", icon: Monitor },
+};
+
+const projects = projectsData
+  .filter((project) => Object.prototype.hasOwnProperty.call(featured, project.slug))
+  .map((project) => ({
+    ...project,
+    ...featured[project.slug as keyof typeof featured],
+    tags: project.tech.slice(0, 4),
+  }));
 
 export default function Projects() {
   const ref = useRef(null);
@@ -66,7 +47,7 @@ export default function Projects() {
               Featured Projects
             </h2>
             <p className="max-w-[700px] mx-auto text-muted-foreground">
-              A mobile app for pet owners, a university dashboard, and a website for developers.
+              Selected work across full-stack engineering, mobile apps, developer tools and applied AI.
             </p>
           </div>
 
@@ -74,7 +55,7 @@ export default function Projects() {
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project, index) => (
               <motion.div
-                key={project.github}
+                key={project.slug}
                 initial={{ opacity: 0, y: 20 }}
                 animate={
                   isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }
@@ -106,10 +87,8 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <motion.a
       whileHover={{ y: -5 }}
-      href={project.github}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`View ${project.title} on GitHub`}
+      href={`/projects/${project.slug}`}
+      aria-label={`View ${project.title} project details`}
       className="group relative flex h-full flex-col overflow-hidden rounded-xl border bg-background shadow-md transition-shadow hover:shadow-lg focus-visible:ring-2 focus-visible:ring-ring"
     >
       {/* Creative card design with diagonal split */}
@@ -143,7 +122,7 @@ function ProjectCard({ project }: { project: Project }) {
             className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center"
             whileHover={{ rotate: 360 }}
           >
-            <ExternalLink className="h-4 w-4" />
+            <ArrowUpRight className="h-4 w-4" />
           </motion.div>
         </div>
         <p className="text-sm text-muted-foreground">{project.description}</p>
@@ -163,8 +142,7 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
 
         <span className="inline-flex items-center gap-1.5 pt-2 text-sm text-muted-foreground group-hover:text-foreground">
-          <Github aria-hidden="true" className="size-4" />
-          View on GitHub
+          View project details
         </span>
       </div>
     </motion.a>

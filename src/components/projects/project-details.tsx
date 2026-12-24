@@ -51,6 +51,14 @@ const ProjectDetail = ({ project }: { project: ProjectItem }) => {
               </Link>
             </Button>
           )}
+          {project.repositories?.map((repo) => (
+            <Button key={repo.url} asChild variant="outline" className="gap-2">
+              <Link href={repo.url} target="_blank" rel="noopener noreferrer">
+                <Github aria-hidden="true" className="size-4" />
+                {repo.title}
+              </Link>
+            </Button>
+          ))}
           {project.live && (
             <Button asChild className="gap-2">
               <Link
